@@ -1,27 +1,33 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Diagrama de clases" id="conjuntos-integer">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1300" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- ===================== App ===================== -->
         <mxCell id="app" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="App" vertex="1">
-          <mxGeometry height="86" width="240" x="0" y="40" as="geometry" />
+          <mxGeometry height="138" width="320" x="0" y="40" as="geometry" />
         </mxCell>
         <mxCell id="app-s" parent="app" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="240" y="26" as="geometry" />
+          <mxGeometry height="8" width="320" y="26" as="geometry" />
         </mxCell>
         <mxCell id="app-1" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ main(args: String[]): void" vertex="1">
-          <mxGeometry height="26" width="240" y="34" as="geometry" />
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
         </mxCell>
-        <mxCell id="app-2" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- titulo(texto: String): void" vertex="1">
-          <mxGeometry height="26" width="240" y="60" as="geometry" />
+        <mxCell id="app-2" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- seccion(texto: String, prueba: Runnable): void" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app-3" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- intentar(descripcion: String, accion: Runnable): void" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="app-4" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- describir(e: RuntimeException): String" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
         </mxCell>
 
         <!-- ===================== Conjunto ===================== -->
         <mxCell id="conj" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Conjunto" vertex="1">
-          <mxGeometry height="528" width="440" x="340" y="0" as="geometry" />
+          <mxGeometry height="554" width="440" x="420" y="0" as="geometry" />
         </mxCell>
         <mxCell id="conj-1" parent="conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- elementos: Set&amp;lt;Integer&amp;gt;" vertex="1">
           <mxGeometry height="26" width="440" y="26" as="geometry" />
@@ -80,18 +86,21 @@
         <mxCell id="conj-18" parent="conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ hashCode(): int" vertex="1">
           <mxGeometry height="26" width="440" y="476" as="geometry" />
         </mxCell>
-        <mxCell id="conj-19" parent="conj" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ formatear(coleccion: Collection&amp;lt;?&amp;gt;): String" vertex="1">
+        <mxCell id="conj-19" parent="conj" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- validar(otro: Conjunto): void" vertex="1">
           <mxGeometry height="26" width="440" y="502" as="geometry" />
+        </mxCell>
+        <mxCell id="conj-20" parent="conj" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ formatear(coleccion: Collection&amp;lt;?&amp;gt;): String" vertex="1">
+          <mxGeometry height="26" width="440" y="528" as="geometry" />
         </mxCell>
 
         <!-- ===================== Cloneable (interfaz de Java) ===================== -->
         <mxCell id="cloneable" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;«interface»&lt;/span&gt;&lt;br&gt;Cloneable" vertex="1">
-          <mxGeometry height="40" width="180" x="900" y="0" as="geometry" />
+          <mxGeometry height="40" width="180" x="980" y="0" as="geometry" />
         </mxCell>
 
         <!-- ===================== Par (clase final) ===================== -->
         <mxCell id="par" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;{leaf}&lt;/span&gt;&lt;br&gt;Par" vertex="1">
-          <mxGeometry height="256" width="300" x="900" y="200" as="geometry" />
+          <mxGeometry height="256" width="300" x="980" y="200" as="geometry" />
         </mxCell>
         <mxCell id="par-1" parent="par" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- primero: Integer {readOnly}" vertex="1">
           <mxGeometry height="26" width="300" y="40" as="geometry" />
@@ -125,17 +134,17 @@
         <!-- Los nombres se leen en el sentido de la flecha: origen -> destino -->
 
         <!-- App crea conjuntos para probar cada operacion -->
-        <mxCell id="e-app-conj" edge="1" parent="1" source="app" target="conj" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.157;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
+        <mxCell id="e-app-conj" edge="1" parent="1" source="app" target="conj" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.197;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
         <!-- Conjunto implementa Cloneable (realizacion) -->
-        <mxCell id="e-conj-cloneable" edge="1" parent="1" source="conj" target="cloneable" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.038;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=14;">
+        <mxCell id="e-conj-cloneable" edge="1" parent="1" source="conj" target="cloneable" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.036;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=14;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
         <!-- Conjunto crea pares en productC() -->
-        <mxCell id="e-conj-par" edge="1" parent="1" source="conj" target="par" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.621;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
+        <mxCell id="e-conj-par" edge="1" parent="1" source="conj" target="par" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.592;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
@@ -143,8 +152,8 @@
         <mxCell id="e-conj-conj" edge="1" parent="1" source="conj" target="conj" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="472" y="588" />
-              <mxPoint x="648" y="588" />
+              <mxPoint x="552" y="614" />
+              <mxPoint x="728" y="614" />
             </Array>
           </mxGeometry>
         </mxCell>

@@ -78,8 +78,10 @@ public class Conjunto implements Cloneable {
      *
      * @param otro conjunto con el que se compara
      * @return {@code true} si este conjunto es subconjunto de {@code otro}
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
      */
     public boolean subset(Conjunto otro) {
+        validar(otro);
         return otro.elementos.containsAll(elementos);
     }
 
@@ -89,6 +91,7 @@ public class Conjunto implements Cloneable {
      *
      * @param otro conjunto con el que se compara
      * @return {@code true} si este conjunto es subconjunto propio de {@code otro}
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
      */
     public boolean subsetP(Conjunto otro) {
         return this.subset(otro) && this.size() < otro.size();
@@ -99,8 +102,10 @@ public class Conjunto implements Cloneable {
      *
      * @param otro conjunto con el que se une
      * @return un conjunto nuevo con los elementos de ambos conjuntos
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
      */
     public Conjunto union(Conjunto otro) {
+        validar(otro);
         Conjunto resultado = this.clone();
         resultado.elementos.addAll(otro.elementos);
         return resultado;
@@ -111,8 +116,10 @@ public class Conjunto implements Cloneable {
      *
      * @param otro conjunto con el que se intersecta
      * @return un conjunto nuevo con los elementos que están en ambos conjuntos
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
      */
     public Conjunto intersection(Conjunto otro) {
+        validar(otro);
         Conjunto resultado = this.clone();
         resultado.elementos.retainAll(otro.elementos);
         return resultado;
@@ -123,8 +130,10 @@ public class Conjunto implements Cloneable {
      *
      * @param otro conjunto cuyos elementos se quitan
      * @return un conjunto nuevo con los elementos de este conjunto que no están en {@code otro}
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
      */
     public Conjunto difference(Conjunto otro) {
+        validar(otro);
         Conjunto resultado = this.clone();
         resultado.elementos.removeAll(otro.elementos);
         return resultado;
@@ -136,9 +145,11 @@ public class Conjunto implements Cloneable {
      *
      * @param universo conjunto que contiene a todos los elementos posibles
      * @return un conjunto nuevo con el complemento
-     * @throws IllegalArgumentException si este conjunto no es subconjunto del universo
+     * @throws IllegalArgumentException si {@code universo} es {@code null} o si este
+     *         conjunto no es subconjunto del universo
      */
     public Conjunto complement(Conjunto universo) {
+        validar(universo);
         if(!this.subset(universo)) {
             throw new IllegalArgumentException("El conjunto no es subconjunto del universo");
         }
@@ -155,8 +166,10 @@ public class Conjunto implements Cloneable {
      *
      * @param otro conjunto de donde se toma el segundo componente de cada par
      * @return un conjunto con todos los pares ordenados
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
      */
     public Set<Par> productC(Conjunto otro) {
+        validar(otro);
         Set<Par> resultado = new LinkedHashSet<>();
         for(Integer elemento1 : this.elementos) {
             for(Integer elemento2 : otro.elementos) {
@@ -254,6 +267,18 @@ public class Conjunto implements Cloneable {
     @Override
     public int hashCode() {
         return elementos.hashCode();
+    }
+
+    /**
+     * Verifica que el conjunto recibido como operando no sea {@code null}.
+     *
+     * @param otro conjunto que se valida
+     * @throws IllegalArgumentException si {@code otro} es {@code null}
+     */
+    private static void validar(Conjunto otro) {
+        if (otro == null) {
+            throw new IllegalArgumentException("El conjunto recibido no puede ser null");
+        }
     }
 
     /**

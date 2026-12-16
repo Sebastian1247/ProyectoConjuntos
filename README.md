@@ -64,6 +64,15 @@ Las operaciones derivadas se expresan en términos de otras: el subconjunto prop
 
 El complemento solo tiene sentido respecto de un universo que contenga al conjunto. Por ello `complement(universo)` primero verifica que el conjunto sea subconjunto del universo y, si no lo es, lanza `IllegalArgumentException`. Devolver un resultado en ese caso ocultaría un error de uso.
 
+### Manejo de errores
+
+El programa no debe terminar por una excepción. Para lograrlo se atienden dos lados:
+
+- **En `Conjunto`**, las operaciones que reciben otro conjunto (`subset`, `subsetP`, `union`, `intersection`, `difference`, `complement` y `productC`) llaman primero al método privado `validar`, que lanza `IllegalArgumentException` con un mensaje claro si el operando es `null`. Así el error se detecta al entrar al método y no como una `NullPointerException` a la mitad de la operación.
+- **En `App`**, cada sección de la prueba se ejecuta dentro de su propio `try/catch` por medio del método `seccion`. Si una operación falla, se informa el error y el programa continúa con la siguiente sección. Un solo `try/catch` alrededor de todo el `main` también evitaría que el programa terminara con error, pero se saltaría todas las secciones restantes.
+
+La sección 14 de la prueba provoca a propósito los casos inválidos (complemento fuera del universo, construir un conjunto a partir de `null`, unión y subconjunto con `null`) para mostrar que se controlan. Se atrapa `RuntimeException` y no `Throwable`, porque los errores de la máquina virtual, como `OutOfMemoryError`, no deben ocultarse.
+
 ### Producto cartesiano y la clase Par
 
 El producto cartesiano produce pares ordenados, no números, así que su resultado no puede ser un `Conjunto` de `Integer`. Para representar cada par se creó la clase `Par`, un objeto de valor inmutable: la clase es `final`, sus atributos son `final` y no tiene métodos que los modifiquen. Implementa `equals()` y `hashCode()` para que dos pares con los mismos componentes se consideren el mismo elemento dentro de un `Set`. `productC` devuelve un `Set<Par>`.
@@ -104,16 +113,18 @@ Cada método tiene un solo `return`. Cuando el resultado depende de condiciones,
 
 ### App
 
-Programa de prueba. Ejecuta las 13 operaciones con los ejemplos del enunciado y muestra cada resultado en consola, bajo un título por operación.
+Programa de prueba. Ejecuta las 13 operaciones con los ejemplos del enunciado y muestra cada resultado en consola, bajo un título por operación. Al final agrega una sección que provoca los casos de error para mostrar que se controlan sin detener el programa.
 
 | Método | Acceso | Descripción |
 |---|---|---|
-| `main(String[] args)` | public static | Crea los conjuntos de ejemplo y prueba cada operación, incluido el caso de error del complemento |
-| `titulo(String texto)` | private static | Imprime el encabezado de cada sección |
+| `main(String[] args)` | public static | Crea los conjuntos de ejemplo y prueba cada operación, incluidos los casos de error |
+| `seccion(String texto, Runnable prueba)` | private static | Imprime el encabezado de una sección y ejecuta su prueba dentro de un `try/catch` |
+| `intentar(String descripcion, Runnable accion)` | private static | Ejecuta una operación que puede fallar e informa si lanzó una excepción |
+| `describir(RuntimeException e)` | private static | Texto con el tipo de la excepción y su mensaje |
 
 ### Conjunto (implementa Cloneable)
 
-Conjunto de enteros sin repetidos. Almacena sus elementos en un `LinkedHashSet` y concentra todas las operaciones de conjuntos.
+Conjunto de enteros sin repetidos. Almacena sus elementos en un `LinkedHashSet` y concentra todas las operaciones de conjuntos. Las operaciones que reciben otro conjunto lanzan `IllegalArgumentException` si este es `null`.
 
 | Método | Acceso | Descripción |
 |---|---|---|
@@ -134,6 +145,7 @@ Conjunto de enteros sin repetidos. Almacena sus elementos en un `LinkedHashSet` 
 | `toString()` | public | Elementos entre llaves, por ejemplo `{2, 4, 6}` |
 | `equals(Object obj)` | public | Dos conjuntos son iguales si tienen los mismos elementos, sin importar el orden |
 | `hashCode()` | public | Código hash consistente con `equals()` |
+| `validar(Conjunto otro)` | private static | Lanza `IllegalArgumentException` si el conjunto recibido es `null` |
 | `formatear(Collection<?> coleccion)` | public static | Texto de cualquier colección entre llaves; se usa para mostrar los resultados de `productC` y `pow` |
 
 ### Par (clase final)
@@ -159,7 +171,6 @@ A union B = {2, 4, 6, 1, 3, 5, 7}
 === 8. Complemento (complement) ===
 U = {1, 2, 3, 4, 5, 6, 7}   A = {1, 3, 4, 5, 7}
 Complemento de A = {2, 6}
-Complemento de {8, 9} -> error: El conjunto no es subconjunto del universo
 
 === 12. Producto cartesiano (productC) ===
 A = {1, 4, 14}   B = {1, 3}
@@ -169,6 +180,14 @@ A x B = {(1, 1), (1, 3), (4, 1), (4, 3), (14, 1), (14, 3)}
 A = {1, 2, 3}
 P(A) = {{}, {1}, {2}, {1, 2}, {3}, {1, 3}, {2, 3}, {1, 2, 3}}
 |P(A)| = 8
+
+=== 14. Manejo de errores ===
+Complemento de {8, 9} respecto de U -> error controlado: IllegalArgumentException: El conjunto no es subconjunto del universo
+Crear un conjunto a partir de null -> error controlado: NullPointerException
+A union null -> error controlado: IllegalArgumentException: El conjunto recibido no puede ser null
+A es subconjunto de null? -> error controlado: IllegalArgumentException: El conjunto recibido no puede ser null
+
+Fin del programa.
 ```
 
 ## Trabajo futuro
