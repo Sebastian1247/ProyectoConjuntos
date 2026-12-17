@@ -7,22 +7,13 @@
 
         <!-- ===================== App ===================== -->
         <mxCell id="app" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="App" vertex="1">
-          <mxGeometry height="138" width="320" x="0" y="40" as="geometry" />
+          <mxGeometry height="60" width="260" x="0" y="40" as="geometry" />
         </mxCell>
         <mxCell id="app-s" parent="app" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="320" y="26" as="geometry" />
+          <mxGeometry height="8" width="260" y="26" as="geometry" />
         </mxCell>
         <mxCell id="app-1" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ main(args: String[]): void" vertex="1">
-          <mxGeometry height="26" width="320" y="34" as="geometry" />
-        </mxCell>
-        <mxCell id="app-2" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- seccion(texto: String, prueba: Runnable): void" vertex="1">
-          <mxGeometry height="26" width="320" y="60" as="geometry" />
-        </mxCell>
-        <mxCell id="app-3" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- intentar(descripcion: String, accion: Runnable): void" vertex="1">
-          <mxGeometry height="26" width="320" y="86" as="geometry" />
-        </mxCell>
-        <mxCell id="app-4" parent="app" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- describir(e: RuntimeException): String" vertex="1">
-          <mxGeometry height="26" width="320" y="112" as="geometry" />
+          <mxGeometry height="26" width="260" y="34" as="geometry" />
         </mxCell>
 
         <!-- ===================== Conjunto ===================== -->
@@ -134,7 +125,7 @@
         <!-- Los nombres se leen en el sentido de la flecha: origen -> destino -->
 
         <!-- App crea conjuntos para probar cada operacion -->
-        <mxCell id="e-app-conj" edge="1" parent="1" source="app" target="conj" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.197;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
+        <mxCell id="e-app-conj" edge="1" parent="1" source="app" target="conj" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.126;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;endSize=12;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 

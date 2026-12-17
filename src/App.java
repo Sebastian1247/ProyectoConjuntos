@@ -18,7 +18,7 @@ import java.util.List;
 public class App {
 
     /**
-     * Constructor privado: la clase solo tiene métodos estáticos y no se instancia.
+     * Constructor privado: la clase solo tiene el método main y no se instancia.
      */
     private App() {
     }
@@ -39,145 +39,177 @@ public class App {
         // c = {lunes, miércoles, jueves, viernes, domingo}
         Conjunto c = new Conjunto(List.of(1, 3, 4, 5, 7));
 
-        seccion("Constructores", () -> {
+        System.out.println();
+        System.out.println("=== Constructores ===");
+        try {
             System.out.println("Vacío: " + vacio);
             System.out.println("A partir de [1, 1, 2, null, 3]: " + conRepetidos);
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("1. Conjunto vacío (isEmpty)", () -> {
+        System.out.println();
+        System.out.println("=== 1. Conjunto vacío (isEmpty) ===");
+        try {
             System.out.println(vacio + " está vacío? " + vacio.isEmpty());
             System.out.println(conRepetidos + " está vacío? " + conRepetidos.isEmpty());
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("2. Pertenencia (contains)", () -> {
+        System.out.println();
+        System.out.println("=== 2. Pertenencia (contains) ===");
+        try {
             System.out.println("A = " + a);
             System.out.println("6 pertenece a A? " + a.contains(6));
             System.out.println("1 pertenece a A? " + a.contains(1));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("3. Subconjunto (subset)", () -> {
+        System.out.println();
+        System.out.println("=== 3. Subconjunto (subset) ===");
+        try {
             System.out.println("A = " + a + "   B = " + b);
             System.out.println("A es subconjunto de B? " + a.subset(b));
             System.out.println("B es subconjunto de A? " + b.subset(a));
             System.out.println("{} es subconjunto de A? " + vacio.subset(a));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("4. Subconjunto propio (subsetP)", () -> {
+        System.out.println();
+        System.out.println("=== 4. Subconjunto propio (subsetP) ===");
+        try {
             System.out.println("A = " + a + "   B = " + semana);
             System.out.println("A es subconjunto propio de B? " + a.subsetP(semana));
             System.out.println("A es subconjunto propio de A? " + a.subsetP(a));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("5. Unión (union)", () -> {
+        System.out.println();
+        System.out.println("=== 5. Unión (union) ===");
+        try {
             System.out.println("A = " + a + "   B = " + c);
             System.out.println("A union B = " + a.union(c));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("6. Intersección (intersection)", () -> {
+        System.out.println();
+        System.out.println("=== 6. Intersección (intersection) ===");
+        try {
             System.out.println("A interseccion B = " + a.intersection(c));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("7. Diferencia (difference)", () -> {
+        System.out.println();
+        System.out.println("=== 7. Diferencia (difference) ===");
+        try {
             System.out.println("A - B = " + a.difference(c));
             System.out.println("B - A = " + c.difference(a));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("8. Complemento (complement)", () -> {
+        System.out.println();
+        System.out.println("=== 8. Complemento (complement) ===");
+        try {
             System.out.println("U = " + semana + "   A = " + c);
             System.out.println("Complemento de A = " + c.complement(semana));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("9. Clonación (clone)", () -> {
+        System.out.println();
+        System.out.println("=== 9. Clonación (clone) ===");
+        try {
             Conjunto copia = a.clone();
             System.out.println("A = " + a + "   copia = " + copia);
             System.out.println("Son iguales (equals)? " + a.equals(copia));
             System.out.println("Son el mismo objeto (==)? " + (a == copia));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("10. Listar elementos (toString)", () -> {
+        System.out.println();
+        System.out.println("=== 10. Listar elementos (toString) ===");
+        try {
             System.out.println("A = " + a.toString());
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("11. Igualdad (equals)", () -> {
+        System.out.println();
+        System.out.println("=== 11. Igualdad (equals) ===");
+        try {
             Conjunto desordenado = new Conjunto(List.of(6, 2, 4));
             System.out.println(a + " = " + desordenado + "? " + a.equals(desordenado));
             System.out.println(a + " = " + c + "? " + a.equals(c));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("12. Producto cartesiano (productC)", () -> {
+        System.out.println();
+        System.out.println("=== 12. Producto cartesiano (productC) ===");
+        try {
             Conjunto p = new Conjunto(List.of(1, 4, 14));
             Conjunto q = new Conjunto(List.of(1, 3));
             System.out.println("A = " + p + "   B = " + q);
             System.out.println("A x B = " + Conjunto.formatear(p.productC(q)));
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("13. Conjunto potencia (pow)", () -> {
+        System.out.println();
+        System.out.println("=== 13. Conjunto potencia (pow) ===");
+        try {
             Conjunto r = new Conjunto(List.of(1, 2, 3));
             System.out.println("A = " + r);
             System.out.println("P(A) = " + Conjunto.formatear(r.pow()));
             System.out.println("|P(A)| = " + r.pow().size());
-        });
+        } catch (RuntimeException e) {
+            System.out.println("Error inesperado en la sección: " + e);
+        }
 
-        seccion("14. Manejo de errores", () -> {
-            intentar("Complemento de {8, 9} respecto de U",
-                    () -> new Conjunto(List.of(8, 9)).complement(semana));
-            intentar("Crear un conjunto a partir de null", () -> new Conjunto(null));
-            intentar("A union null", () -> a.union(null));
-            intentar("A es subconjunto de null?", () -> a.subset(null));
-        });
+        // Casos inválidos provocados a propósito: cada uno en su propio try/catch
+        System.out.println();
+        System.out.println("=== 14. Manejo de errores ===");
+        try {
+            new Conjunto(List.of(8, 9)).complement(semana);
+            System.out.println("Complemento de {8, 9} respecto de U -> sin error");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Complemento de {8, 9} respecto de U -> error controlado: "
+                    + "IllegalArgumentException: " + e.getMessage());
+        }
+
+        try {
+            new Conjunto(null);
+            System.out.println("Crear un conjunto a partir de null -> sin error");
+        } catch (NullPointerException e) {
+            System.out.println("Crear un conjunto a partir de null -> error controlado: "
+                    + "NullPointerException");
+        }
+
+        try {
+            a.union(null);
+            System.out.println("A union null -> sin error");
+        } catch (IllegalArgumentException e) {
+            System.out.println("A union null -> error controlado: "
+                    + "IllegalArgumentException: " + e.getMessage());
+        }
+
+        try {
+            a.subset(null);
+            System.out.println("A es subconjunto de null? -> sin error");
+        } catch (IllegalArgumentException e) {
+            System.out.println("A es subconjunto de null? -> error controlado: "
+                    + "IllegalArgumentException: " + e.getMessage());
+        }
 
         System.out.println();
         System.out.println("Fin del programa.");
-    }
-
-    /**
-     * Imprime el encabezado de una sección y ejecuta su prueba. Si la prueba lanza
-     * una excepción, se muestra el error y el programa sigue con la siguiente
-     * sección.
-     *
-     * @param texto  nombre de la sección
-     * @param prueba código que se ejecuta en la sección
-     */
-    private static void seccion(String texto, Runnable prueba) {
-        System.out.println();
-        System.out.println("=== " + texto + " ===");
-        try {
-            prueba.run();
-        } catch (RuntimeException e) {
-            System.out.println("Error inesperado en la sección: " + describir(e));
-        }
-    }
-
-    /**
-     * Ejecuta una operación que puede fallar e informa si lanzó una excepción.
-     * Se usa para mostrar que los casos inválidos se controlan sin detener el
-     * programa.
-     *
-     * @param descripcion texto que identifica la operación
-     * @param accion      operación que se intenta ejecutar
-     */
-    private static void intentar(String descripcion, Runnable accion) {
-        try {
-            accion.run();
-            System.out.println(descripcion + " -> sin error");
-        } catch (RuntimeException e) {
-            System.out.println(descripcion + " -> error controlado: " + describir(e));
-        }
-    }
-
-    /**
-     * Arma un texto corto con el tipo de la excepción y, si lo tiene, su mensaje.
-     * El mensaje de {@link NullPointerException} se omite porque lo genera la
-     * máquina virtual y no es claro para el usuario.
-     *
-     * @param e excepción que se describe
-     * @return el tipo de la excepción y su mensaje
-     */
-    private static String describir(RuntimeException e) {
-        String detalle = e.getClass().getSimpleName();
-        if (!(e instanceof NullPointerException) && e.getMessage() != null) {
-            detalle = detalle + ": " + e.getMessage();
-        }
-        return detalle;
     }
 }

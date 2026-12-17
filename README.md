@@ -69,9 +69,9 @@ El complemento solo tiene sentido respecto de un universo que contenga al conjun
 El programa no debe terminar por una excepción. Para lograrlo se atienden dos lados:
 
 - **En `Conjunto`**, las operaciones que reciben otro conjunto (`subset`, `subsetP`, `union`, `intersection`, `difference`, `complement` y `productC`) llaman primero al método privado `validar`, que lanza `IllegalArgumentException` con un mensaje claro si el operando es `null`. Así el error se detecta al entrar al método y no como una `NullPointerException` a la mitad de la operación.
-- **En `App`**, cada sección de la prueba se ejecuta dentro de su propio `try/catch` por medio del método `seccion`. Si una operación falla, se informa el error y el programa continúa con la siguiente sección. Un solo `try/catch` alrededor de todo el `main` también evitaría que el programa terminara con error, pero se saltaría todas las secciones restantes.
+- **En `App`**, todo el código está en el método `main` y cada sección de la prueba está dentro de su propio bloque `try/catch`. Si una operación falla, se informa el error y el programa continúa con la siguiente sección. Un solo `try/catch` alrededor de todo el `main` también evitaría que el programa terminara con error, pero se saltaría todas las secciones restantes.
 
-La sección 14 de la prueba provoca a propósito los casos inválidos (complemento fuera del universo, construir un conjunto a partir de `null`, unión y subconjunto con `null`) para mostrar que se controlan. Se atrapa `RuntimeException` y no `Throwable`, porque los errores de la máquina virtual, como `OutOfMemoryError`, no deben ocultarse.
+La sección 14 de la prueba provoca a propósito los casos inválidos (complemento fuera del universo, construir un conjunto a partir de `null`, unión y subconjunto con `null`) para mostrar que se controlan. Cada caso tiene su propio `try/catch`, que atrapa la excepción exacta que se espera: `IllegalArgumentException` o `NullPointerException`. En las secciones 1 a 13 se atrapa `RuntimeException` y no `Throwable`, porque los errores de la máquina virtual, como `OutOfMemoryError`, no deben ocultarse.
 
 ### Producto cartesiano y la clase Par
 
@@ -117,10 +117,7 @@ Programa de prueba. Ejecuta las 13 operaciones con los ejemplos del enunciado y 
 
 | Método | Acceso | Descripción |
 |---|---|---|
-| `main(String[] args)` | public static | Crea los conjuntos de ejemplo y prueba cada operación, incluidos los casos de error |
-| `seccion(String texto, Runnable prueba)` | private static | Imprime el encabezado de una sección y ejecuta su prueba dentro de un `try/catch` |
-| `intentar(String descripcion, Runnable accion)` | private static | Ejecuta una operación que puede fallar e informa si lanzó una excepción |
-| `describir(RuntimeException e)` | private static | Texto con el tipo de la excepción y su mensaje |
+| `main(String[] args)` | public static | Crea los conjuntos de ejemplo y prueba cada operación, cada sección en su propio `try/catch`, incluidos los casos de error |
 
 ### Conjunto (implementa Cloneable)
 
