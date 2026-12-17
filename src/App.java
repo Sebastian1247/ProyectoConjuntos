@@ -2,13 +2,13 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Programa de prueba de la clase {@link Conjunto}.
- * <p>
+ * Programa de prueba de la clase Conjunto.
+ *
  * Ejecuta las 13 operaciones del enunciado con sus mismos ejemplos. Los días de
  * la semana se representan con números: lunes = 1, martes = 2, miércoles = 3,
  * jueves = 4, viernes = 5, sábado = 6 y domingo = 7.
- * <p>
- * Cada sección se ejecuta dentro de su propio bloque {@code try/catch}, de modo
+ *
+ * Cada sección se ejecuta dentro de su propio bloque try/catch, de modo
  * que si una operación lanza una excepción se informa en consola y el programa
  * continúa con la siguiente sección en lugar de terminar con error.
  *

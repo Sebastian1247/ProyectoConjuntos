@@ -3,11 +3,11 @@ import java.util.Objects;
 /**
  * Par ordenado de enteros. Es el tipo de los elementos que produce el producto
  * cartesiano de dos conjuntos.
- * <p>
- * La clase es inmutable: es {@code final}, sus atributos también lo son y no
+ *
+ * La clase es inmutable: es final, sus atributos también lo son y no
  * tiene métodos que los modifiquen. Dos pares son iguales solo si coinciden sus
- * componentes en el mismo orden, por lo que {@code (1, 3)} es distinto de
- * {@code (3, 1)}.
+ * componentes en el mismo orden, por lo que (1, 3) es distinto de
+ * (3, 1).
  *
  * @author Sebastián Verdugo Bermúdez
  * @version 1.0
@@ -51,10 +51,10 @@ public final class Par {
 
     /**
      * Compara este par con otro objeto. Son iguales si el otro objeto también es
-     * un {@code Par} y coinciden sus componentes en el mismo orden.
+     * un Par y coinciden sus componentes en el mismo orden.
      *
      * @param obj objeto con el que se compara
-     * @return {@code true} si ambos pares tienen los mismos componentes en el mismo orden
+     * @return true si ambos pares tienen los mismos componentes en el mismo orden
      */
     @Override
     public boolean equals(Object obj) {
@@ -70,7 +70,7 @@ public final class Par {
 
     /**
      * Calcula el código hash a partir de ambos componentes, de forma consistente
-     * con {@link #equals(Object)}.
+     * con equals.
      *
      * @return el código hash del par
      */
@@ -80,7 +80,7 @@ public final class Par {
     }
 
     /**
-     * Devuelve el par con el formato {@code (primero, segundo)}, por ejemplo {@code (4, 1)}.
+     * Devuelve el par con el formato (primero, segundo), por ejemplo (4, 1).
      *
      * @return la representación en texto del par
      */
